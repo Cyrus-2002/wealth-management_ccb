@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>建行理财推荐系统 · 学习演示</title>
+  <style>
+    :root {
+      --navy: #102d3d;
+      --blue: #176b87;
+      --blue-soft: #eaf5f7;
+      --ink: #172b36;
+      --muted: #687b86;
+      --line: #e2eaee;
+      --paper: #f4f7f8;
+      --white: #fff;
+      --shadow: 0 8px 28px rgba(20, 48, 63, .07);
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; color: var(--ink); background: var(--paper); font-family: "PingFang SC", "Microsoft YaHei", system-ui, sans-serif; }
+    button, select { font: inherit; }
+    button { cursor: pointer; }
+    .compliance { position: fixed; inset: 0 0 auto; z-index: 20; min-height: 42px; display: flex; align-items: center; justify-content: center; padding: 10px 20px; color: #fff; background: var(--navy); font-size: 14px; font-weight: 600; letter-spacing: .04em; text-align: center; }
+    .shell { max-width: 1440px; margin: 0 auto; padding: 76px 30px 30px; }
+    .hero { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; margin-bottom: 24px; }
+    .eyebrow { margin: 0 0 8px; color: var(--blue); font-size: 12px; font-weight: 800; letter-spacing: .18em; }
+    h1 { margin: 0; color: var(--navy); font-size: clamp(25px, 3vw, 36px); letter-spacing: -.04em; }
+    .hero p:last-child { margin: 9px 0 0; color: var(--muted); font-size: 14px; }
+    .legend { display: flex; gap: 6px; align-items: center; color: var(--muted); font-size: 12px; white-space: nowrap; }
+    .layout { display: grid; grid-template-columns: 310px minmax(0, 1fr); gap: 24px; align-items: start; }
+    .panel { background: var(--white); border: 1px solid rgba(220, 231, 235, .9); border-radius: 18px; box-shadow: var(--shadow); }
+    .sidebar { position: sticky; top: 66px; padding: 22px; }
+    .tabs { display: grid; grid-template-columns: 1fr 1fr; padding: 4px; margin-bottom: 22px; border-radius: 11px; background: #edf2f4; }
+    .tab { border: 0; border-radius: 8px; padding: 9px 8px; color: var(--muted); background: transparent; font-size: 13px; }
+    .tab.active { color: var(--navy); background: #fff; box-shadow: 0 2px 8px rgba(20, 48, 63, .08); font-weight: 700; }
+    .field-label { display: block; margin: 0 0 8px; color: var(--muted); font-size: 12px; font-weight: 700; }
+    select { width: 100%; padding: 11px 36px 11px 12px; color: var(--ink); background: #fff; border: 1px solid var(--line); border-radius: 10px; outline: none; }
+    select:focus { border-color: var(--blue); box-shadow: 0 0 0 3px rgba(23, 107, 135, .1); }
+    .risk-display { display: flex; gap: 12px; align-items: center; margin: 22px 0 16px; padding: 16px; border-radius: 13px; background: var(--blue-soft); }
+    .risk-letter { display: grid; place-items: center; width: 52px; height: 52px; border-radius: 50%; color: #fff; background: var(--blue); font-size: 20px; font-weight: 800; }
+    .risk-display small { display: block; margin-bottom: 4px; color: var(--muted); }
+    .risk-display strong { font-size: 15px; }
+    .profile { display: grid; gap: 13px; margin: 0; }
+    .profile div { display: flex; justify-content: space-between; gap: 12px; font-size: 13px; }
+    .profile dt { color: var(--muted); }
+    .profile dd { margin: 0; text-align: right; font-weight: 650; }
+    .divider { height: 1px; margin: 20px 0; background: var(--line); }
+    .mini-note { margin: 16px 0 0; color: var(--muted); font-size: 12px; line-height: 1.7; }
+    .question { margin: 0 0 18px; padding: 0; border: 0; }
+    .question legend { margin-bottom: 9px; font-size: 13px; font-weight: 700; line-height: 1.55; }
+    .option { display: block; margin: 7px 0; color: var(--muted); font-size: 12px; line-height: 1.5; }
+    .option input { margin-right: 6px; accent-color: var(--blue); }
+    .primary, .secondary { border-radius: 10px; padding: 11px 16px; font-weight: 700; font-size: 13px; }
+    .primary { width: 100%; color: #fff; background: var(--blue); border: 1px solid var(--blue); }
+    .primary:hover { background: #115a72; }
+    .primary:disabled { cursor: wait; opacity: .55; }
+    .secondary { color: var(--blue); background: #fff; border: 1px solid #cddde2; }
+    .main { min-width: 0; }
+    .main-heading { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin: 4px 0 16px; }
+    .main-heading h2 { margin: 0; font-size: 21px; }
+    .main-heading p { margin: 5px 0 0; color: var(--muted); font-size: 13px; }
+    .data-banner { display: none; margin-bottom: 16px; padding: 12px 15px; color: #74551b; background: #fff8e9; border: 1px solid #f0dfb5; border-radius: 11px; font-size: 12px; line-height: 1.6; }
+    .data-banner.visible { display: block; }
+    .status { display: none; min-height: 260px; place-items: center; padding: 42px; border: 1px dashed #cbd9de; border-radius: 18px; color: var(--muted); background: rgba(255,255,255,.65); text-align: center; }
+    .status.visible { display: grid; }
+    .status strong { display: block; margin-bottom: 8px; color: var(--navy); font-size: 17px; }
+    .status.error { color: #9b3e38; border-color: #e8c8c4; background: #fff8f7; }
+    .spinner { width: 28px; height: 28px; margin: 0 auto 15px; border: 3px solid #d9e7eb; border-top-color: var(--blue); border-radius: 50%; animation: spin .8s linear infinite; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+    .card { position: relative; overflow: hidden; padding: 20px; background: #fff; border: 1px solid var(--line); border-radius: 17px; box-shadow: var(--shadow); }
+    .card::before { content: ""; position: absolute; inset: 0 auto 0 0; width: 3px; background: #d9e8ec; }
+    .card-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+    .card h3 { margin: 0; min-height: 44px; font-size: 16px; line-height: 1.45; }
+    .issuer { margin: 6px 0 0; color: var(--muted); font-size: 12px; }
+    .badge { display: inline-flex; align-items: center; justify-content: center; min-width: 42px; padding: 6px 9px; border-radius: 999px; font-size: 12px; font-weight: 800; white-space: nowrap; }
+    .r1 { color: #fff; background: #16845b; }
+    .r2 { color: #fff; background: #6b963b; }
+    .r3 { color: #5d4300; background: #edbd45; }
+    .r4 { color: #fff; background: #df793b; }
+    .r5 { color: #fff; background: #c84949; }
+    .meta-row { display: flex; gap: 8px; flex-wrap: wrap; margin: 15px 0; }
+    .tag { padding: 4px 8px; color: var(--muted); background: #f1f5f6; border-radius: 6px; font-size: 11px; }
+    .tag.mock { color: #855c13; background: #fff2d6; }
+    .benchmark { min-height: 64px; padding: 12px 14px; border-radius: 10px; background: var(--blue-soft); }
+    .benchmark small { display: block; margin-bottom: 5px; color: var(--muted); }
+    .benchmark strong { color: var(--navy); font-size: 13px; line-height: 1.5; }
+    .facts { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 16px 0; }
+    .fact small { display: block; margin-bottom: 4px; color: var(--muted); font-size: 11px; }
+    .fact span { display: block; font-size: 13px; font-weight: 650; line-height: 1.5; }
+    .reasons { margin: 14px 0 0; padding: 14px 0 0; border-top: 1px solid var(--line); }
+    .reasons-title { display: flex; justify-content: space-between; color: var(--navy); font-size: 12px; font-weight: 800; }
+    .reasons ul { margin: 10px 0 0; padding-left: 18px; color: #526873; font-size: 12px; line-height: 1.7; }
+    .reasons li::marker { color: var(--blue); }
+    .score { color: var(--blue); font-size: 15px; }
+    .footer { margin-top: 24px; padding: 18px 4px; color: var(--muted); font-size: 12px; line-height: 1.8; text-align: center; }
+    .hidden { display: none !important; }
+    @media (max-width: 1050px) { .cards { grid-template-columns: 1fr; } .legend { display: none; } }
+    @media (max-width: 760px) { .shell { padding: 70px 15px 20px; } .layout { grid-template-columns: 1fr; } .sidebar { position: static; } .hero { margin-bottom: 18px; } .main-heading { align-items: flex-start; } }
+  </style>
+</head>
+<body>
+  <div class="compliance">本系统仅供学习演示，理财非存款、产品有风险、投资须谨慎</div>
+  <div class="shell">
+    <header class="hero">
+      <div>
+        <p class="eyebrow">WEALTH RECOMMENDATION LAB</p>
+        <h1>理财推荐系统引擎</h1>
+        <p>适当性硬过滤 · 五维可解释评分 · 本地模拟演示</p>
+      </div>
+      <div class="legend"><span class="badge r1">R1</span><span class="badge r2">R2</span><span class="badge r3">R3</span><span class="badge r4">R4</span><span class="badge r5">R5</span><span>风险逐级升高</span></div>
+    </header>
+
+    <div class="layout">
+      <aside class="panel sidebar">
+        <div class="tabs" role="tablist">
+          <button class="tab active" id="select-tab" type="button">选择用户</button>
+          <button class="tab" id="assessment-tab" type="button">风险测评</button>
+        </div>
+        <section id="select-panel">
+          <label class="field-label" for="user-select">模拟用户</label>
+          <select id="user-select" aria-label="选择模拟用户"><option>正在加载用户…</option></select>
+          <div class="risk-display">
+            <div class="risk-letter" id="user-risk">—</div>
+            <div><small>当前风险测评等级</small><strong id="user-name">等待用户数据</strong></div>
+          </div>
+          <dl class="profile">
+            <div><dt>可投资金额</dt><dd id="user-amount">—</dd></div>
+            <div><dt>期限偏好</dt><dd id="user-term">—</dd></div>
+            <div><dt>投资目标</dt><dd id="user-goal">—</dd></div>
+          </dl>
+          <div class="divider"></div>
+          <p class="mini-note">所有用户均为脚本生成的模拟画像。产品风险等级不得高于用户风险测评等级。</p>
+        </section>
+        <form id="assessment-panel" class="hidden">
+          <p class="mini-note" style="margin:0 0 18px">演示问卷，不是金融机构认可的正式风险测评。请选择一个现有模拟用户承载测评结果。</p>
+          <div id="questions"></div>
+          <button class="primary" id="submit-assessment" type="submit">提交测评并查看推荐</button>
+        </form>
+      </aside>
+
+      <main class="main">
+        <div class="main-heading">
+          <div><h2>个性化推荐</h2><p id="result-summary">完成适当性过滤后展示</p></div>
+          <button class="secondary" id="refresh" type="button">刷新推荐</button>
+        </div>
+        <div class="data-banner" id="data-banner"></div>
+        <div class="status visible" id="status"><div><div class="spinner"></div><strong>正在连接后端</strong><span>加载模拟用户与产品数据…</span></div></div>
+        <section class="cards" id="cards" aria-live="polite"></section>
+      </main>
+    </div>
+    <footer class="footer">仅供学习演示，不构成投资建议。<br>业绩比较基准不代表实际收益或收益承诺；模拟产品以 MOCK- 编码标识，不与真实产品混淆。</footer>
+  </div>
+
+  <script>
+    const BASE_URL = "http://127.0.0.1:8000/api/v1";
+    const TERM_LABELS = { any: "不限", short: "短期", medium: "中期", long: "长期" };
+    const QUESTIONS = [
+      { id: "q1", title: "1. 您可接受的最长投资期限是？", options: ["30天以内", "31–180天", "181–365天", "1年以上"] },
+      { id: "q2", title: "2. 演示情境下，您可接受的最大账面亏损是？", options: ["不接受亏损", "5%以内", "5%–15%", "15%以上"] },
+      { id: "q3", title: "3. 您对理财产品的了解程度是？", options: ["几乎不了解", "了解少量基础概念", "了解多类产品及风险", "熟悉各类产品及波动"] },
+      { id: "q4", title: "4. 您对这笔演示资金的流动性要求是？", options: ["随时可用", "可能短期使用", "可中期不用", "可长期不用"] },
+      { id: "q5", title: "5. 若演示产品短期明显下跌，您的倾向是？", options: ["立即全部退出", "先退出大部分", "观察后再决定", "能承受波动并长期持有"] }
+    ];
+    const state = { users: [], selectedUser: null, loading: false };
+    const el = id => document.getElementById(id);
+    const escapeHtml = value => String(value).replace(/[&<>'"]/g, char => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", "'": "&#39;", '"': "&quot;" }[char]));
+    const formatAmount = value => new Intl.NumberFormat("zh-CN", { maximumFractionDigits: 2 }).format(value) + " 元";
+
+    function showStatus(kind, title, message) {
+      const status = el("status");
+      status.className = `status visible ${kind === "error" ? "error" : ""}`;
+      status.innerHTML = `<div>${kind === "loading" ? '<div class="spinner"></div>' : ""}<strong>${escapeHtml(title)}</strong><span>${escapeHtml(message)}</span></div>`;
+      el("cards").innerHTML = "";
+    }
+
+    function hideStatus() {
+      el("status").className = "status";
+      el("status").innerHTML = "";
+    }
+
+    async function request(path, options = {}) {
+      const controller = new AbortController();
+      const timeout = setTimeout(() => controller.abort(), 12000);
+      try {
+        const response = await fetch(BASE_URL + path, { ...options, signal: controller.signal, headers: { "Content-Type": "application/json", ...(options.headers || {}) } });
+        const payload = await response.json().catch(() => null);
+        if (!response.ok || !payload) throw new Error(payload?.message || `服务返回 HTTP ${response.status}`);
+        return payload;
+      } catch (error) {
+        if (error.name === "AbortError") throw new Error("请求超时，请确认后端仍在运行。");
+        if (error instanceof TypeError) throw new Error("无法连接后端，请先运行 uvicorn app.main:app，并确认 BASE_URL 端口正确。");
+        throw error;
+      } finally {
+        clearTimeout(timeout);
+      }
+    }
+
+    function renderUser(user) {
+      state.selectedUser = user;
+      el("user-risk").textContent = user.risk_level;
+      el("user-name").textContent = user.display_name;
+      el("user-amount").textContent = formatAmount(user.available_amount);
+      el("user-term").textContent = TERM_LABELS[user.term_preference];
+      el("user-goal").textContent = user.investment_goal;
+      el("user-select").value = user.user_id;
+    }
+
+    function renderDataMeta(meta) {
+      const labels = { public: "公开数据", mixed: "公开 + 模拟数据", fallback: "内置模拟数据" };
+      const messages = [`当前数据模式：${labels[meta.mode] || meta.mode}；产品 ${meta.product_count} 条。`, ...meta.warnings];
+      el("data-banner").textContent = messages.join(" ");
+      el("data-banner").className = "data-banner visible";
+    }
+
+    function productTerm(product) {
+      return product.term_type === "fixed" ? `${product.term_days} 天（固定期限）` : product.open_rule;
+    }
+
+    function renderRecommendations(data) {
+      renderDataMeta(data.data_meta);
+      el("result-summary").textContent = `${data.result_message} 合格候选共 ${data.eligible_count} 项。`;
+      if (!data.items.length) {
+        showStatus("empty", "暂无符合条件的推荐", data.result_message);
+        return;
+      }
+      hideStatus();
+      el("cards").innerHTML = data.items.map(item => {
+        const product = item.product;
+        const risk = product.risk_level;
+        const isMock = product.product_code.startsWith("MOCK-");
+        const benchmark = product.benchmark_display || "公开信息未披露数值化业绩比较基准";
+        const reasons = item.recommendation_reasons.map(reason => `<li>${escapeHtml(reason)}</li>`).join("");
+        return `<article class="card">
+          <div class="card-top"><div><h3>${escapeHtml(product.product_name)}</h3><p class="issuer">${escapeHtml(product.issuer)}</p></div><span class="badge ${escapeHtml(risk.toLowerCase())}">${escapeHtml(risk)}</span></div>
+          <div class="meta-row"><span class="tag">${escapeHtml(product.product_code)}</span><span class="tag">${escapeHtml(product.investment_nature)}</span>${isMock ? '<span class="tag mock">模拟数据</span>' : '<span class="tag">公开披露</span>'}</div>
+          <div class="benchmark"><small>业绩比较基准</small><strong>${escapeHtml(benchmark)}</strong></div>
+          <div class="facts"><div class="fact"><small>产品期限 / 开放规则</small><span>${escapeHtml(productTerm(product))}</span></div><div class="fact"><small>起购金额</small><span>${escapeHtml(formatAmount(product.min_purchase_amount))}</span></div></div>
+          <div class="reasons"><div class="reasons-title"><span>推荐理由</span><span class="score">${escapeHtml(item.score.toFixed(2))} 分</span></div><ul>${reasons}</ul></div>
+        </article>`;
+      }).join("");
+    }
+
+    async function loadRecommendations() {
+      if (!state.selectedUser || state.loading) return;
+      state.loading = true;
+      showStatus("loading", "正在生成推荐", "执行风险、在售状态和起购金额过滤…");
+      try {
+        const payload = await request(`/users/${encodeURIComponent(state.selectedUser.user_id)}/recommendations?limit=8`);
+        renderRecommendations(payload.data);
+      } catch (error) {
+        showStatus("error", "推荐加载失败", error.message);
+      } finally {
+        state.loading = false;
+      }
+    }
+
+    async function initialize() {
+      try {
+        const payload = await request("/users");
+        state.users = payload.data.items;
+        el("user-select").innerHTML = state.users.map(user => `<option value="${escapeHtml(user.user_id)}">${escapeHtml(user.display_name)} · ${escapeHtml(user.risk_level)}</option>`).join("");
+        renderUser(state.users.find(user => user.user_id === "U003") || state.users[0]);
+        await loadRecommendations();
+      } catch (error) {
+        el("user-select").innerHTML = "<option>用户加载失败</option>";
+        showStatus("error", "后端暂不可用", error.message);
+      }
+    }
+
+    function setMode(mode) {
+      const assessment = mode === "assessment";
+      el("select-panel").classList.toggle("hidden", assessment);
+      el("assessment-panel").classList.toggle("hidden", !assessment);
+      el("select-tab").classList.toggle("active", !assessment);
+      el("assessment-tab").classList.toggle("active", assessment);
+    }
+
+    function buildQuestions() {
+      el("questions").innerHTML = QUESTIONS.map(question => `<fieldset class="question"><legend>${escapeHtml(question.title)}</legend>${question.options.map((option, index) => {
+        const optionId = String.fromCharCode(65 + index);
+        return `<label class="option"><input type="radio" name="${question.id}" value="${optionId}" required>${optionId}. ${escapeHtml(option)}</label>`;
+      }).join("")}</fieldset>`).join("");
+    }
+
+    el("user-select").addEventListener("change", event => {
+      const user = state.users.find(item => item.user_id === event.target.value);
+      if (user) { renderUser(user); loadRecommendations(); }
+    });
+    el("refresh").addEventListener("click", loadRecommendations);
+    el("select-tab").addEventListener("click", () => setMode("select"));
+    el("assessment-tab").addEventListener("click", () => setMode("assessment"));
+    el("assessment-panel").addEventListener("submit", async event => {
+      event.preventDefault();
+      if (!state.selectedUser) { showStatus("error", "无法提交测评", "用户列表尚未加载，请先启动后端并刷新页面。"); return; }
+      const answers = QUESTIONS.map(question => ({ question_id: question.id, option_id: document.querySelector(`input[name="${question.id}"]:checked`)?.value }));
+      if (answers.some(answer => !answer.option_id)) return;
+      const button = el("submit-assessment");
+      button.disabled = true;
+      button.textContent = "正在提交…";
+      try {
+        const payload = await request(`/users/${encodeURIComponent(state.selectedUser.user_id)}/risk-assessment`, { method: "POST", body: JSON.stringify({ answers }) });
+        const updated = payload.data.user;
+        state.users = state.users.map(user => user.user_id === updated.user_id ? updated : user);
+        el("user-select").innerHTML = state.users.map(user => `<option value="${escapeHtml(user.user_id)}">${escapeHtml(user.display_name)} · ${escapeHtml(user.risk_level)}</option>`).join("");
+        renderUser(updated);
+        setMode("select");
+        await loadRecommendations();
+      } catch (error) {
+        showStatus("error", "测评提交失败", error.message);
+      } finally {
+        button.disabled = false;
+        button.textContent = "提交测评并查看推荐";
+      }
+    });
+
+    buildQuestions();
+    initialize();
+  </script>
+</body>
+</html>

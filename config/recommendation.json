@@ -1,0 +1,10 @@
+{
+  "weights": {
+    "risk_fit": 0.3,
+    "term_fit": 0.25,
+    "goal_fit": 0.2,
+    "benchmark_fit": 0.15,
+    "purchase_fit": 0.1
+  },
+  "stale_hours": 168
+}

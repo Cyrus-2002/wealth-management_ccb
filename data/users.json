@@ -1,0 +1,207 @@
+{
+  "schema_version": "1.0.0",
+  "generated_at": "2026-12-15T10:50:21+08:00",
+  "disclaimer": "仅供学习演示，不构成投资建议。",
+  "items": [
+    {
+      "user_id": "U001",
+      "display_name": "演示用户001",
+      "risk_level": "C3",
+      "available_amount": 100000,
+      "term_preference": "medium",
+      "investment_goal": "稳健增值",
+      "assessment_score": null,
+      "assessed_at": null
+    },
+    {
+      "user_id": "U002",
+      "display_name": "演示用户002",
+      "risk_level": "C1",
+      "available_amount": 5000,
+      "term_preference": "short",
+      "investment_goal": "流动性管理",
+      "assessment_score": null,
+      "assessed_at": null
+    },
+    {
+      "user_id": "U003",
+      "display_name": "演示用户003",
+      "risk_level": "C2",
+      "available_amount": 50000,
+      "term_preference": "short",
+      "investment_goal": "稳健增值",
+      "assessment_score": null,
+      "assessed_at": null
+    },
+    {
+      "user_id": "U004",
+      "display_name": "演示用户004",
+      "risk_level": "C4",
+      "available_amount": 300000,
+      "term_preference": "long",
+      "investment_goal": "长期增值",
+      "assessment_score": null,
+      "assessed_at": null
+    },
+    {
+      "user_id": "U005",
+      "display_name": "演示用户005",
+      "risk_level": "C5",
+      "available_amount": 1000000,
+      "term_preference": "long",
+      "investment_goal": "长期增值",
+      "assessment_score": null,
+      "assessed_at": null
+    },
+    {
+      "user_id": "U006",
+      "display_name": "演示用户006",
+      "risk_level": "C1",
+      "available_amount": 1000,
+      "term_preference": "short",
+      "investment_goal": "流动性管理",
+      "assessment_score": null,
+      "assessed_at": null
+    },
+    {
+      "user_id": "U007",
+      "display_name": "演示用户007",
+      "risk_level": "C1",
+      "available_amount": 20000,
+      "term_preference": "medium",
+      "investment_goal": "稳健增值",
+      "assessment_score": null,
+      "assessed_at": null
+    },
+    {
+      "user_id": "U008",
+      "display_name": "演示用户008",
+      "risk_level": "C1",
+      "available_amount": 200000,
+      "term_preference": "long",
+      "investment_goal": "均衡配置",
+      "assessment_score": null,
+      "assessed_at": null
+    },
+    {
+      "user_id": "U009",
+      "display_name": "演示用户009",
+      "risk_level": "C2",
+      "available_amount": 3000,
+      "term_preference": "short",
+      "investment_goal": "流动性管理",
+      "assessment_score": null,
+      "assessed_at": null
+    },
+    {
+      "user_id": "U010",
+      "display_name": "演示用户010",
+      "risk_level": "C2",
+      "available_amount": 80000,
+      "term_preference": "medium",
+      "investment_goal": "稳健增值",
+      "assessment_score": null,
+      "assessed_at": null
+    },
+    {
+      "user_id": "U011",
+      "display_name": "演示用户011",
+      "risk_level": "C2",
+      "available_amount": 500000,
+      "term_preference": "long",
+      "investment_goal": "均衡配置",
+      "assessment_score": null,
+      "assessed_at": null
+    },
+    {
+      "user_id": "U012",
+      "display_name": "演示用户012",
+      "risk_level": "C3",
+      "available_amount": 10000,
+      "term_preference": "short",
+      "investment_goal": "流动性管理",
+      "assessment_score": null,
+      "assessed_at": null
+    },
+    {
+      "user_id": "U013",
+      "display_name": "演示用户013",
+      "risk_level": "C3",
+      "available_amount": 150000,
+      "term_preference": "medium",
+      "investment_goal": "均衡配置",
+      "assessment_score": null,
+      "assessed_at": null
+    },
+    {
+      "user_id": "U014",
+      "display_name": "演示用户014",
+      "risk_level": "C3",
+      "available_amount": 700000,
+      "term_preference": "long",
+      "investment_goal": "长期增值",
+      "assessment_score": null,
+      "assessed_at": null
+    },
+    {
+      "user_id": "U015",
+      "display_name": "演示用户015",
+      "risk_level": "C4",
+      "available_amount": 1000,
+      "term_preference": "short",
+      "investment_goal": "流动性管理",
+      "assessment_score": null,
+      "assessed_at": null
+    },
+    {
+      "user_id": "U016",
+      "display_name": "演示用户016",
+      "risk_level": "C4",
+      "available_amount": 60000,
+      "term_preference": "medium",
+      "investment_goal": "均衡配置",
+      "assessment_score": null,
+      "assessed_at": null
+    },
+    {
+      "user_id": "U017",
+      "display_name": "演示用户017",
+      "risk_level": "C4",
+      "available_amount": 800000,
+      "term_preference": "long",
+      "investment_goal": "长期增值",
+      "assessment_score": null,
+      "assessed_at": null
+    },
+    {
+      "user_id": "U018",
+      "display_name": "演示用户018",
+      "risk_level": "C5",
+      "available_amount": 2000,
+      "term_preference": "short",
+      "investment_goal": "流动性管理",
+      "assessment_score": null,
+      "assessed_at": null
+    },
+    {
+      "user_id": "U019",
+      "display_name": "演示用户019",
+      "risk_level": "C5",
+      "available_amount": 250000,
+      "term_preference": "medium",
+      "investment_goal": "均衡配置",
+      "assessment_score": null,
+      "assessed_at": null
+    },
+    {
+      "user_id": "U020",
+      "display_name": "演示用户020",
+      "risk_level": "C5",
+      "available_amount": 900000,
+      "term_preference": "long",
+      "investment_goal": "长期增值",
+      "assessment_score": null,
+      "assessed_at": null
+    }
+  ]
+}
